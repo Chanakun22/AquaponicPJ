@@ -1,5 +1,24 @@
 # Smart Aquaponics System
 
+Two-node aquaponics monitoring and automation platform: **ESP32-S3** (PlatformIO/C++ FreeRTOS firmware for real-time sensors, relays, dosing, and water-level control) paired with a **Raspberry Pi** (Flask + Socket.IO web dashboard, local MQTT broker, camera stream, and OTA endpoint).
+
+### Quick Start
+
+```bash
+# 1. ESP32-S3 firmware (PlatformIO)
+cp secrets.ini.example secrets.ini   # Fill in Wi-Fi / NETPIE / OTA / Telnet credentials
+pio run -e production
+pio test -e native
+
+# 2. Raspberry Pi dashboard
+cd pi_server
+python3 -m py_compile app.py cam_server.py cleanup_sensor_history.py espota.py
+```
+
+Documentation: [Production Guide](docs/PRODUCTION.md) · [Operator Test Guide](docs/TEST_OPERATOR_GUIDE.md) · [Water System Flow (TH)](docs/WATER_SYSTEM_FLOW_TH.md) · [MCP23017 Setup](docs/MCP23017_SETUP.md) · [Fish Tank Sensors Plan](docs/FISH_TANK_SENSORS_PLAN.md) · [Changelog](CHANGELOG.md)
+
+---
+
 ระบบนี้คือชุดควบคุมและติดตามคุณภาพน้ำสำหรับงาน aquaponics ที่แยกออกเป็น 2 ฝั่งชัดเจน
 
 - ESP32-S3 ทำหน้าที่อ่านเซ็นเซอร์, ควบคุมอุปกรณ์, และตัดสินใจงานอัตโนมัติที่ต้องตอบสนองเร็ว
@@ -110,7 +129,7 @@ Pi server ในโฟลเดอร์ `pi_server` ใช้ Flask + Flask-Soc
 - มี `preferred_route`, `allow_direct_sump_refill`, `refill_min_interval_ms`, `fish_refill_interval_ms`, และ `fish_refill_max_runtime_ms`
 - ขณะ refill หรือ settling ระบบ automator จะถูกกันไม่ให้จ่ายสารเพื่อไม่ให้วัดค่าผิดช่วง
 
-ดู flow operator-friendly เพิ่มเติมได้ที่ `forTestFlow/water-system-auto-flow.json` และหน้า planner ใน `forTestFlow/index.html`
+ดู flow การทำงานระบบน้ำได้ที่ [`docs/WATER_SYSTEM_FLOW_TH.md`](docs/WATER_SYSTEM_FLOW_TH.md)
 
 ### Light Control
 
@@ -299,7 +318,7 @@ sudo systemctl restart aquaponics-cam
 - fan/light/feeder ใช้ command source ตรงกับที่ต้องการ
 - hardware test ไม่ค้างอยู่ใน flow-test mode หลังเลิกทดสอบ
 
-สำหรับผู้ทดสอบใหม่ ให้เริ่มจาก `TEST_OPERATOR_GUIDE.md`
+สำหรับผู้ทดสอบใหม่ ให้เริ่มจาก [`docs/TEST_OPERATOR_GUIDE.md`](docs/TEST_OPERATOR_GUIDE.md)
 
 ## Calibration และการตั้งค่า
 
@@ -451,24 +470,22 @@ test ชุด native อื่น ๆ มีอยู่ในโฟลเด�
 2. ใช้หน้า Hardware Test ทดสอบอุปกรณ์ทีละตัว
 3. ใช้ Safe Stop ก่อนจบงานทุกครั้ง
 
-คู่มือทดสอบทีละขั้นอยู่ใน `TEST_OPERATOR_GUIDE.md`
+คู่มือทดสอบทีละขั้นอยู่ใน [`docs/TEST_OPERATOR_GUIDE.md`](docs/TEST_OPERATOR_GUIDE.md)
 
 ## โครงสร้างโปรเจกต์
 
 ```text
-test/
-|- include/                 header และค่าคงที่กลางของระบบ
-|- src/                     firmware implementation
-|- pi_server/               Flask dashboard, pages, scripts, services
-|- test/                    native/unit tests
-|- docs/                    เอกสารประกอบและ vault
-|- forTestFlow/             flow planner และ JSON diagram
-|- lib/WiFiManager/         library ที่ใช้งานร่วมกับ firmware
-|- platformio.ini           build environments
-|- CHANGELOG.md             ประวัติการเปลี่ยนแปลง
-|- PRODUCTION.md            แนวทาง deploy ใช้งานจริง
-|- TEST_OPERATOR_GUIDE.md   คู่มือทดสอบหน้างาน
-|- HARDWARE_TO_BUY.md       รายการฮาร์ดแวร์ที่เกี่ยวข้อง
+AquaponicPJ/
+|- boards/                      board definitions (ESP32-S3)
+|- include/                     header และค่าคงที่กลางของระบบ
+|- src/                         firmware implementation (FreeRTOS modules)
+|- lib/WiFiManager/             library ที่ใช้งานร่วมกับ firmware
+|- pi_server/                   Flask dashboard, pages, scripts, services
+|- test/                        native/unit tests
+|- docs/                        คู่มือ deploy, test, hardware, และ flow diagram
+|- platformio.ini               build environments
+|- secrets.ini.example          template สำหรับ credentials ของ firmware
+|- CHANGELOG.md                 ประวัติการเปลี่ยนแปลง
 ```
 
 ## ไฟล์สำคัญที่ควรรู้จัก
@@ -480,15 +497,15 @@ test/
 - `src/localMqtt.cpp` bridge ระหว่าง ESP32 กับ Pi
 - `pi_server/app.py` backend หลักของ dashboard และ API
 - `pi_server/header.js` shared navigation, alerts, และ role-aware header
-- `forTestFlow/index.html` เครื่องมือดู/แก้ flow diagram
 
 ## เอกสารที่เกี่ยวข้อง
 
-- `TEST_OPERATOR_GUIDE.md` สำหรับผู้ทดสอบหน้างาน
-- `PRODUCTION.md` สำหรับการ deploy ใช้งานจริง
-- `HARDWARE_TO_BUY.md` สำหรับเช็กรายการอุปกรณ์
-- `PROJECT_REFERENCE.md` สำหรับดูภาพรวม reference เพิ่มเติม
-- `CHANGELOG.md` สำหรับประวัติการแก้ไขล่าสุด
+- [`docs/TEST_OPERATOR_GUIDE.md`](docs/TEST_OPERATOR_GUIDE.md) สำหรับผู้ทดสอบหน้างาน
+- [`docs/PRODUCTION.md`](docs/PRODUCTION.md) สำหรับการ deploy ใช้งานจริง
+- [`docs/WATER_SYSTEM_FLOW_TH.md`](docs/WATER_SYSTEM_FLOW_TH.md) สำหรับ flow ระบบน้ำ (ภาษาไทย)
+- [`docs/MCP23017_SETUP.md`](docs/MCP23017_SETUP.md) สำหรับการตั้งค่า MCP23017 I2C expander
+- [`docs/FISH_TANK_SENSORS_PLAN.md`](docs/FISH_TANK_SENSORS_PLAN.md) สำหรับแผนเซ็นเซอร์ตู้ปลา
+- [`CHANGELOG.md`](CHANGELOG.md) สำหรับประวัติการแก้ไขล่าสุด
 
 ## หมายเหตุสำคัญก่อนแก้ระบบ
 
@@ -497,4 +514,4 @@ test/
 - ถ้าจะแก้หน้าเว็บหรือ asset กลางฝั่ง Pi ให้ตรวจผลกับ `header.js`, `base.css`, และ PWA cache ไปพร้อมกัน
 - ถ้าจะแก้ calibration หรือ state payload ให้เช็กทั้ง firmware, Local MQTT payload, และหน้า Settings ว่าใช้ key ตรงกัน
 
-README นี้ตั้งใจให้เป็นจุดเริ่มต้นสำหรับคนที่ต้องรับช่วงงานต่อ, ทดสอบระบบ, หรือ deploy ระบบชุดปัจจุบัน ถ้าต้องลงมือหน้างานทันที ให้เปิด `TEST_OPERATOR_GUIDE.md` ควบคู่กันไปด้วย
+README นี้ตั้งใจให้เป็นจุดเริ่มต้นสำหรับคนที่ต้องรับช่วงงานต่อ, ทดสอบระบบ, หรือ deploy ระบบชุดปัจจุบัน ถ้าต้องลงมือหน้างานทันที ให้เปิด [`docs/TEST_OPERATOR_GUIDE.md`](docs/TEST_OPERATOR_GUIDE.md) ควบคู่กันไปด้วย
