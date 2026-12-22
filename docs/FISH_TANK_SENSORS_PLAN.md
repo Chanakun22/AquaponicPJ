@@ -271,7 +271,7 @@ float tempGetTemperature(TempChannel ch);
 
 - [x] Pi dashboard: layout ปรับให้ดูเทียบ mix vs fish ง่าย (compare-grid tiles)
 - [x] Graphs: 2 series ต่อ chart (mix + fish) — pH/TDS/Temp
-- [x] CHANGELOG.md update
+- [x] `../CHANGELOG.md` update
 - [ ] (Optional) Remove legacy `tds`/`ph`/`water_temp` keys หลัง Pi อัปเดตหมดแล้ว *(ยังเก็บไว้เพื่อ backward compat)*
 
 **Total effort estimate: ~14-20 ชั่วโมง** (กระจาย 3-5 วันทำงาน)

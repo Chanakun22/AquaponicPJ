@@ -260,7 +260,7 @@ light auto  → กลับโหมด schedule (เลิกทดสอบ)
    □ Heap stable (`health`)
    □ MCP healthy (ดูจาก gpioOutMcpHealthy() ใน serial log)
 6. (optional) ลบ pin defines เก่าใน config.h
-7. Update CHANGELOG.md
+7. Update `../CHANGELOG.md`
 ```
 
 ---
@@ -339,7 +339,7 @@ pio run -e production --target upload
 
 ## Migration History
 
-ดู `CHANGELOG.md` หัวข้อ "MCP23017 Output Abstraction Layer" สำหรับรายละเอียด refactoring ที่เกิดขึ้น
+ดู `../CHANGELOG.md` หัวข้อ "MCP23017 Output Abstraction Layer" สำหรับรายละเอียด refactoring ที่เกิดขึ้น
 
 ก่อน migration:
 - 8 output pins ใช้ ESP32 GPIO ตรงๆ
