@@ -629,7 +629,7 @@ All notable changes to the **Smart Aquaponics AI** project will be documented in
 ### Changed
 
 - **fix: restore the Pi hotspot credentials to the long-used deployment values (`pi_server/hostapd.conf`, `pi_server/setup_ap.sh`):**
-  - เปลี่ยน `wpa_passphrase` กลับเป็น `aqua1234` ให้ตรงกับค่า `wifi_ap_pass` ที่ firmware ใช้อยู่จาก `secrets.ini`
+  - เปลี่ยน `wpa_passphrase` กลับเป็น `<redacted>` ให้ตรงกับค่า `wifi_ap_pass` ที่ firmware ใช้อยู่จาก `secrets.ini`
   - เปลี่ยนข้อความสรุปท้าย `setup_ap.sh` ให้แสดง SSID/password เดิมอีกครั้ง เพื่อให้ operator เห็นค่าที่ใช้งานจริงเหมือนก่อนหน้า
 
 ## [2026-04-26] - Pi User Role Management
